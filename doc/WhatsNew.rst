@@ -2,6 +2,14 @@
 What's New
 ++++++++++
 
+Unreleased
+==========
+- Fixed zooming in on the plots and images of a workspace: starting from a
+  fitted view, a single step of the mouse wheel was undone right away, as
+  the scrollbars appeared.  They are still fitted to the window when it is
+  resized.  This needs a version of Ginga later than v7.9.0 (with the
+  ``zoom_fit_on_resize`` setting).
+
 Ver 1.5.3 (2026-10-27)
 ======================
 - Update requirement to Ginga v7.6.0 (needed for the SkyCam differential

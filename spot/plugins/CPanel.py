@@ -180,6 +180,7 @@ class CPanel(GingaPlugin.GlobalPlugin):
         channel = self.fv.add_channel(chname, workspace=info.workspace,
                                       num_images=1)
         channel.viewer.set_enter_focus(False)
+        self._set_fit_on_resize(channel.viewer)
         channel.opmon.add_callback('activate-plugin', self.activate_cb,
                                    info.cb_dct)
         channel.opmon.add_callback('deactivate-plugin', self.deactivate_cb,
@@ -232,7 +233,7 @@ class CPanel(GingaPlugin.GlobalPlugin):
         ch_tgts = self.fv.add_channel(chname_tgts, workspace=wsname,
                                       num_images=1)
         ch_tgts.viewer.set_enter_focus(False)
-        ch_tgts.viewer.add_callback('configure', self._fit_window)
+        self._set_fit_on_resize(ch_tgts.viewer)
         ch_tgts.opmon.add_callback('activate-plugin', self.activate_cb, cb_dct)
         ch_tgts.opmon.add_callback('deactivate-plugin', self.deactivate_cb, cb_dct)
 
@@ -241,7 +242,7 @@ class CPanel(GingaPlugin.GlobalPlugin):
         ch_find = self.fv.add_channel(chname_find, workspace=wsname,
                                       num_images=1)
         ch_find.viewer.set_enter_focus(False)
-        ch_find.viewer.add_callback('configure', self._fit_window)
+        self._set_fit_on_resize(ch_find.viewer)
         ch_find.opmon.add_callback('activate-plugin', self.activate_cb, cb_dct)
         ch_find.opmon.add_callback('deactivate-plugin', self.deactivate_cb, cb_dct)
         ch_find.viewer.show_pan_mark(True, color='red')
@@ -294,9 +295,12 @@ class CPanel(GingaPlugin.GlobalPlugin):
         for cb, plname, chname in to_start:
             self.activate_plugin_cb(cb, True, wsname, plname, chname)
 
-    def _fit_window(self, viewer, *args):
-        # make the graphic resize to fit the window if we resize the viewer
-        viewer.zoom_fit(no_reset=True)
+    def _set_fit_on_resize(self, viewer):
+        # make the graphic resize to fit the window if we resize the viewer.
+        # NOTE: don't call zoom_fit() from a 'configure' callback instead:
+        # 'auto' scrollbars that appear or disappear also cause that
+        # callback, and it would undo the user's zoom
+        viewer.get_settings().set(zoom_fit_on_resize=True)
 
     def select_workspace_cb(self, w, idx):
         wsname = w.get_text()
