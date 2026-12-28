@@ -150,7 +150,6 @@ class AltitudePlot(plots.Plot):
         ax1.xaxis.set_major_locator(majorTick)
         ax1.xaxis.set_minor_locator(minorTick)
         ax1.xaxis.set_major_formatter(majorFmt)
-        labels = ax1.get_xticklabels()
         ax1.grid(True, color='#999999')
 
         # label axes

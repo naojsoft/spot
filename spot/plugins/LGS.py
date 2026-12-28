@@ -343,7 +343,6 @@ class LGS(GingaPlugin.LocalPlugin):
         self.dt_utc, self.cur_tz = obj.get_datetime()
 
     def time_changed_cb(self, cb, time_utc, cur_tz):
-        old_dt_utc = self.dt_utc
         self.dt_utc = time_utc
         self.cur_tz = cur_tz
 

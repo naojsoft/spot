@@ -24,7 +24,6 @@ from astropy.table import Table
 # ginga
 from ginga import GingaPlugin
 from ginga.util import wcs, catalog, dp
-from ginga.AstroImage import AstroImage
 
 from spot.util import target as spot_target
 from spot.util.config import get_workspace_settings, save_settings
@@ -503,11 +502,9 @@ class FindImage(GingaPlugin.LocalPlugin):
         position_deg = f'{ra_deg}+{dec_deg}'
 
         radius = u.Quantity(arcmin, unit=u.arcmin)
-        imscale = size = arcmin / 60.0
+        size = arcmin / 60.0
         service_name = service_name.strip()
         # service_url = service_urls[service_name]
-
-        img = AstroImage(logger=self.logger)
 
         self.logger.info(f'service_name={service_name}')
 

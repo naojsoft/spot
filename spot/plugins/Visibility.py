@@ -349,7 +349,6 @@ class Visibility(GingaPlugin.LocalPlugin):
             satellite_barh_data = self._satellite_barh_data
             collisions = self._collisions
 
-        new_tgts = set(targets)
         # TODO: work with site object directly, not observer
         site = self.site.observer
 
@@ -748,7 +747,7 @@ class Visibility(GingaPlugin.LocalPlugin):
         # adjust collision times to account for
         # overlapping collisions
         mod_collisions_closed = []
-        prev_start = prev_end = sse_start
+        prev_end = sse_start
         for coll in collisions_closed:
             # Consider only collisions that start inside
             # the range of the plot window.
@@ -757,7 +756,7 @@ class Visibility(GingaPlugin.LocalPlugin):
                 now_end = prev_end if coll.time_stop_sse < prev_end else coll.time_stop_sse
                 if now_start < now_end:
                     mod_collisions_closed.append([now_start, now_end])
-                prev_start, prev_end = now_start, now_end
+                prev_end = now_end
         self.logger.info(f'mod_collisions_closed {mod_collisions_closed}')
 
         # convert from closed windows to open windows

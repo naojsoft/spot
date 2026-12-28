@@ -358,7 +358,6 @@ class SiteSelector(GingaPlugin.LocalPlugin):
         return noon
 
     def _update_almanac(self):
-        dt = self.dt_utc.astimezone(self.cur_tz)
         site = self.site_obj.observer
         info = Bunch.Bunch()
 

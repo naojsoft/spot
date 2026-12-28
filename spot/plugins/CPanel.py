@@ -223,7 +223,7 @@ class CPanel(GingaPlugin.GlobalPlugin):
                     # remember which plugins were running, to restart below
                     running_plugins = cfg_d.get('plugins', [])
                 except Exception as e:
-                    self.logger.error("Error reading workspace '{path}': {e}",
+                    self.logger.error(f"Error reading workspace '{path}': {e}",
                                       exc_info=True)
 
         cb_dct = dict()

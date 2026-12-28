@@ -328,7 +328,6 @@ class InsFov(GingaPlugin.LocalPlugin):
         self.update_fov()
 
     def time_changed_cb(self, cb, time_utc, cur_tz):
-        old_dt_utc = self.dt_utc
         self.dt_utc = time_utc
         self.cur_tz = cur_tz
         if not self.gui_up:

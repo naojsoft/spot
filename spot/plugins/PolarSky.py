@@ -306,7 +306,6 @@ class PolarSky(GingaPlugin.LocalPlugin):
         self.update_sunmoon()
 
     def time_changed_cb(self, cb, time_utc, cur_tz):
-        old_dt_utc = self.dt_utc
         self.dt_utc = time_utc
         self.cur_tz = cur_tz
 
@@ -376,10 +375,7 @@ class PolarSky(GingaPlugin.LocalPlugin):
 
             els.append((el_deg, linewd, color))
         # plot circles
-        image = self.viewer.get_image()
-        # fillalpha = 0.5 if image is None else 0.0
         fillalpha = 0.0
-        alpha = 1.0
         x, y, r = self.r2xyr(90)
         self.base_circ = self.dc.Circle(x, y, r, color=circ_color, linewidth=2,
                                         fill=True, fillcolor=circ_fill,

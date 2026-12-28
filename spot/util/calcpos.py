@@ -991,7 +991,7 @@ class CalculationResult(object):
     @property
     def ha(self):
         """Return the Hour Angle in radians."""
-        lmst = self.lmst   # force calc of local mean sidereal time
+        self.lmst   # force calc of local mean sidereal time
         if self._ha is None:
             #self._ha = self.lmst - self.ra
             _ha = self._lmst - Angle(self.ra_deg / 15.0, unit=u.hour)
@@ -1038,7 +1038,6 @@ class CalculationResult(object):
                              elevation_m=self.observer.elev_m)
             obstime = get_timescale().from_astropy(self.obstime)
             e = location.at(obstime)
-            s = e.observe(get_ssbodies()['sun']).apparent()
             m = e.observe(get_ssbodies()['moon']).apparent()
             self._moon_pct = m.fraction_illuminated(get_ssbodies()['sun'])
         return self._moon_pct
