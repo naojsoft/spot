@@ -422,13 +422,24 @@ def get_browse_url(tgt, service):
 browsers = ['firefox', 'chromium', 'chrome', 'safari', 'opera', 'windows-default', 'macosx']
 
 
+def prm_files_first(files, key=str):
+    """Return the list of `files` with the PRM files moved to the front, and
+    the order otherwise unchanged.  An OPE file can refer to a PRM file, which
+    has to be loaded by then.
+
+    `key` is a function that gives the file name of an item of `files`.
+    """
+    return sorted(files,
+                  key=lambda f: not key(f).strip().lower().endswith('.prm'))
+
+
 def browse_url(logger, url):
     controller = None
     for name in browsers:
         try:
             controller = webbrowser.get(using=name)
 
-        except webbrowser.Error as e:
+        except webbrowser.Error:
             continue
 
         logger.info(f"found browser '{name}'; trying to open url: {url}")
@@ -438,7 +449,7 @@ def browse_url(logger, url):
                 # <-- success
                 return
 
-        except webbrowser.Error as e:
+        except webbrowser.Error:
             continue
 
     logger.error("could not successfully invoke a web browser")

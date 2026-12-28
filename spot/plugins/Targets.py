@@ -382,7 +382,7 @@ class Targets(GingaPlugin.LocalPlugin):
         hbox.add_widget(btn, stretch=0)
 
         if self.is_web:
-            self.w.fileselect = Widgets.BrowserFileDialog(mode="file",
+            self.w.fileselect = Widgets.BrowserFileDialog(mode="files",
                                                           accept=".ope,.csv,.prm")
             drop_lbl = Widgets.Label(_tr("[Drop file here]"), interactive=True)
             drop_lbl.set_halign("center")
@@ -649,8 +649,6 @@ class Targets(GingaPlugin.LocalPlugin):
         info = obj.get_data()
         if info.get('tag', None) != 'targets':
             return
-        idx = info.get('index')
-        # TODO
         path = [info.get('category', None), info.get('name', None)]
         if None in path or not self.gui_up:
             return
@@ -679,7 +677,6 @@ class Targets(GingaPlugin.LocalPlugin):
     def plot_targets(self, targets, tag):
         """Plot targets.
         """
-        start_time = self.get_datetime()
         self.canvas.delete_object_by_tag(tag)
 
         # filter the subset desired to be seen
@@ -916,7 +913,9 @@ class Targets(GingaPlugin.LocalPlugin):
             self.drop_file_cb(w, args[0])
 
     def drop_file_cb(self, w, evt):
-        for f_dct in evt["files"]:
+        # an OPE file may refer to a PRM file loaded along with it
+        for f_dct in spot_target.prm_files_first(evt["files"],
+                                                 key=lambda f: f['name']):
             filename = f_dct['name']
             if f_dct.get("data", None) is not None:
                 # data is a raw buffer of the file.  Normalize to bytes
@@ -1009,7 +1008,8 @@ class Targets(GingaPlugin.LocalPlugin):
         if len(paths) == 0:
             return
 
-        for file_path in paths:
+        # an OPE file may refer to a PRM file loaded along with it
+        for file_path in spot_target.prm_files_first(paths):
             file_path = file_path.strip()
             _pfx, ext = os.path.splitext(file_path.lower())
             if ext == ".ope":
@@ -1058,8 +1058,8 @@ class Targets(GingaPlugin.LocalPlugin):
                 ra_deg, dec_deg, eq = spot_target.normalize_ra_dec_equinox(ra, dec, eqx)
                 # these will check angles and force an exception if there is
                 # a bad angle
-                ra_str = wcs.ra_deg_to_str(ra_deg)
-                dec_str = wcs.dec_deg_to_str(dec_deg)
+                wcs.ra_deg_to_str(ra_deg)
+                wcs.dec_deg_to_str(dec_deg)
             except Exception as e:
                 errmsg = _tr("Bad coordinate for '{}': RA={} DEC={} EQ={}: {}").format(name, ra, dec, eqx, e)
                 self.logger.error(errmsg, exc_info=True)

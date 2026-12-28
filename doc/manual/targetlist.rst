@@ -47,9 +47,10 @@ OPE files often reference targets defined in separate "PRM" files.  You can
 load a ``.prm`` file the same way you would a CSV or OPE file (press "File"
 and select it, or drag and drop it).  Instead of loading targets into the
 table, the file is saved into ``~/.spot/prm`` so that subsequently loaded
-OPE files can resolve the targets they reference.  A confirmation dialog
-notes whether the file was saved or replaced an existing one of the same
-name.
+OPE files can resolve the targets they reference.  If you load PRM
+and OPE files together, the PRM files are loaded first.  A confirmation
+dialog notes whether the file was saved or replaced an existing one of the
+same name.
 
 =================
 Table information

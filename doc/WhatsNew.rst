@@ -9,6 +9,11 @@ Unreleased
   the scrollbars appeared.  They are still fitted to the window when it is
   resized.  This needs a version of Ginga later than v7.9.0 (with the
   ``zoom_fit_on_resize`` setting).
+- Targets: with the "pg" (web browser) backend, several files can be
+  selected at once in the file dialog, and (with a version of Ginga later
+  than v7.9.0) it offers only the types of files that can be loaded.
+- Targets: when several files are loaded together, the PRM files are now
+  loaded first, so that OPE files loaded with them can refer to them.
 
 Ver 1.5.3 (2026-10-27)
 ======================
