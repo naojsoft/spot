@@ -14,6 +14,8 @@ Unreleased
   than v7.9.0) it offers only the types of files that can be loaded.
 - Targets: when several files are loaded together, the PRM files are now
   loaded first, so that OPE files loaded with them can refer to them.
+- SkyCam: fixed faint nonzero pixels left along the edge of the camera data
+  when the image is rotated, in the area not covered by the camera.
 
 Ver 1.5.3 (2026-10-27)
 ======================

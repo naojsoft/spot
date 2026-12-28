@@ -68,7 +68,11 @@ def orient_frame(data_np, ctr_x, ctr_y, radius, rot_deg=0.0,
                              swap_xy=swap_xy)
     if flip_ud:
         out, cover = np.flipud(out), np.flipud(cover)
-    return out, cover > 127
+    cover = cover > 127
+    # the rotation may interpolate, which leaves pixels at the edge of the
+    # camera data that are not covered, but not quite zero
+    out[~cover] = 0
+    return out, cover
 
 
 def read_multiframe(path, frame=-1):
