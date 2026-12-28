@@ -17,6 +17,6 @@ dependencies:
   - pyyaml
   - pip
   - pip:
-    - ginga>=7.6.0
+    - ginga>=7.9.1
 
 

@@ -31,7 +31,7 @@ dependencies = [
     "skyfield>=1.53",
     "python-dateutil>=2.8.2",
     "matplotlib>=3.8",
-    "ginga>=7.6.0",
+    "ginga>=7.9.1",
 ]
 
 [project.scripts]
@@ -50,8 +50,8 @@ docs = [
 ]
 pg = [
     "websockets>=16.0",
-    "pgwidgets-js>=0.4.3",
-    "pgwidgets-python>=0.4.3",
+    "pgwidgets-js>=0.5.3",
+    "pgwidgets-python>=0.5.3",
 ]
 
 [tool.setuptools]

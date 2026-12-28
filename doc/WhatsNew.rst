@@ -2,16 +2,20 @@
 What's New
 ++++++++++
 
-Unreleased
-==========
+Ver 1.5.4 (2026-12-28)
+======================
+- Update requirement to Ginga v7.9.1 (needed for the zooming fix below)
+- Update the optional "pg" (web browser) requirements to pgwidgets-js
+  and pgwidgets-python v0.5.3
+- Python 3.15 is now tested.
+- Fixed ``pixi install``, which couldn't find PyQt6 on conda-forge.
 - Fixed zooming in on the plots and images of a workspace: starting from a
   fitted view, a single step of the mouse wheel was undone right away, as
   the scrollbars appeared.  They are still fitted to the window when it is
-  resized.  This needs a version of Ginga later than v7.9.0 (with the
-  ``zoom_fit_on_resize`` setting).
+  resized.
 - Targets: with the "pg" (web browser) backend, several files can be
-  selected at once in the file dialog, and (with a version of Ginga later
-  than v7.9.0) it offers only the types of files that can be loaded.
+  selected at once in the file dialog, and it offers only the types of
+  files that can be loaded.
 - Targets: when several files are loaded together, the PRM files are now
   loaded first, so that OPE files loaded with them can refer to them.
 - SkyCam: fixed faint nonzero pixels left along the edge of the camera data

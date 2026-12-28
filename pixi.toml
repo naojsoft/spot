@@ -10,7 +10,7 @@
 # it as an editable path under [pypi-dependencies], e.g.:
 #   ginga = { path = "../Ginga-pure", editable = true }
 #
-# The default environment bundles PyQt6 (conda-forge `pyqt`) as the Qt
+# The default environment bundles PyQt6 (conda-forge `pyqt6`) as the Qt
 # binding; swap it for `pyside6` to run under a different binding.
 
 [workspace]
@@ -21,14 +21,14 @@ platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
 # --- runtime dependencies (mirror pyproject.toml dependencies) ------------
 [dependencies]
 python = ">=3.11"
-astropy = ">=7.2.0"
-jplephem = ">=2.21"
+astropy = ">=7.2.1"
+jplephem = ">=2.24"
 skyfield = ">=1.53"
 python-dateutil = ">=2.8.2"
 matplotlib-base = ">=3.8"
-ginga = ">=7.6.0"
-# default GUI toolkit binding (conda-forge `pyqt` is PyQt6)
-pyqt = ">=6"
+ginga = ">=7.9.1"
+# default GUI toolkit binding (on conda-forge, `pyqt` is PyQt5)
+pyqt6 = ">=6"
 
 # install SPOT itself (this checkout) in editable mode, so `pixi run spot`
 # uses the working tree.  The distribution name is `spot-nik`.
@@ -56,8 +56,8 @@ pycairo = ">=1.28.0"
 cairosvg = ">=2.9.0"
 
 [feature.web.pypi-dependencies]
-pgwidgets-js = ">=0.3.5"
-pgwidgets-python = ">=0.3.5"
+pgwidgets-js = ">=0.5.3"
+pgwidgets-python = ">=0.5.3"
 
 # Named environments combine the feature groups with the default feature
 # (which is always included).  e.g. `pixi run -e dev test`.
